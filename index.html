@@ -47,22 +47,28 @@
             }
         </script>
 
-        <!-- Fonts: Bricolage Grotesque (interface) + Geist Mono (links, figures),
-             self-hosted and preloaded so text never swaps after first paint -->
+        <!-- Fonts: Inter (interface) + Newsreader (display), self-hosted and
+             preloaded so text never swaps after first paint -->
         <link
             rel="preload"
-            href="/fonts/bricolage-grotesque-latin.woff2"
+            href="/fonts/inter-latin.woff2"
             as="font"
             type="font/woff2"
             crossorigin
         />
         <link
             rel="preload"
-            href="/fonts/geist-mono-latin.woff2"
+            href="/fonts/newsreader-latin.woff2"
             as="font"
             type="font/woff2"
             crossorigin
         />
+
+        <!-- The links page is black; set it before first paint -->
+        <script>
+            if (location.pathname === "/your/links")
+                document.documentElement.dataset.theme = "dark";
+        </script>
     </head>
     <body>
         <div id="root"></div>

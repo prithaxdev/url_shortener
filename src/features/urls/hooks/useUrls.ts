@@ -1,5 +1,5 @@
 import type { ShortenedUrl, UrlCreateOptions, ShortenResult } from "../types";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useMemo } from "react";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import {
   buildShortUrl,
@@ -16,87 +16,70 @@ const withCurrentDomain = (list: ShortenedUrl[]) =>
   list.map((url) => ({ ...url, shortUrl: buildShortUrl(url.shortCode) }));
 
 const useUrls = () => {
-  const [isLoading, setIsLoading] = useState(false);
   const [storedUrls, setStoredUrls] = useLocalStorage<ShortenedUrl[]>(
     "shortened-urls",
     [],
   );
-  const [urls, setUrls] = useState<ShortenedUrl[]>(() =>
-    withCurrentDomain(storedUrls),
-  );
-
-  useEffect(() => {
-    setUrls(withCurrentDomain(storedUrls));
-  }, [storedUrls]);
+  const urls = useMemo(() => withCurrentDomain(storedUrls), [storedUrls]);
 
   const shortenUrl = useCallback(
-    async (
-      originalUrl: string,
-      options?: UrlCreateOptions,
-    ): Promise<ShortenResult> => {
-      setIsLoading(true);
-      try {
-        const formattedUrl = formatUrl(originalUrl);
+    (originalUrl: string, options?: UrlCreateOptions): ShortenResult => {
+      const formattedUrl = formatUrl(originalUrl);
 
-        if (!validateUrl(formattedUrl)) {
-          return {
-            success: false,
-            error:
-              "That doesn't look like a real URL — try something like https://example.com",
-          };
-        }
-
-        const finalUrl = options?.utmParams
-          ? buildUtmUrl(formattedUrl, options.utmParams)
-          : formattedUrl;
-
-        const existing = storedUrls.find((u) => u.originalUrl === finalUrl);
-        if (existing) {
-          return {
-            success: false,
-            error: `This URL was already shortened — find it in your links below`,
-          };
-        }
-
-        let shortCode: string;
-        if (options?.customAlias?.trim()) {
-          const alias = options.customAlias.trim();
-          if (!validateAlias(alias)) {
-            return {
-              success: false,
-              error:
-                "Alias must be 3–20 characters using only letters, numbers, hyphens, or underscores",
-            };
-          }
-          if (storedUrls.some((u) => u.shortCode === alias)) {
-            return {
-              success: false,
-              error: `"${alias}" is already taken — pick a different alias`,
-            };
-          }
-          shortCode = alias;
-        } else {
-          shortCode = generateShortCode(options?.codeLength ?? 6);
-        }
-
-        const shortUrl = buildShortUrl(shortCode);
-        const newUrl: ShortenedUrl = {
-          id: Date.now().toString(),
-          originalUrl: finalUrl,
-          shortUrl,
-          shortCode,
-          createdAt: new Date(),
-          clickCount: 0,
-          isActive: true,
-          expiresAt: options?.expiresAt ?? null,
-          note: options?.note?.trim() || undefined,
+      if (!validateUrl(formattedUrl)) {
+        return {
+          success: false,
+          field: "url",
+          error:
+            "Couldn't zap that. Use a full address, like github.com/you/project.",
         };
-
-        setStoredUrls([newUrl, ...storedUrls]);
-        return { success: true, shortUrl };
-      } finally {
-        setIsLoading(false);
       }
+
+      const finalUrl = options?.utmParams
+        ? buildUtmUrl(formattedUrl, options.utmParams)
+        : formattedUrl;
+
+      const existing = storedUrls.find((u) => u.originalUrl === finalUrl);
+      if (existing) {
+        return {
+          success: false,
+          field: "url",
+          error: `You already have a link for this URL: /${existing.shortCode}. It's in your links.`,
+        };
+      }
+
+      const alias = options?.customAlias?.trim();
+      if (alias && !validateAlias(alias)) {
+        return {
+          success: false,
+          field: "alias",
+          error:
+            "An alias needs 3 to 20 letters, numbers, hyphens or underscores.",
+        };
+      }
+      if (alias && storedUrls.some((u) => u.shortCode === alias)) {
+        return {
+          success: false,
+          field: "alias",
+          error: `/${alias} is already taken. Pick another alias.`,
+        };
+      }
+
+      const shortCode = alias || generateShortCode(options?.codeLength ?? 6);
+      const newUrl: ShortenedUrl = {
+        id: Date.now().toString(),
+        originalUrl: finalUrl,
+        shortUrl: buildShortUrl(shortCode),
+        shortCode,
+        createdAt: new Date(),
+        clickCount: 0,
+        isActive: true,
+        expiresAt: options?.expiresAt ?? null,
+        note: options?.note?.trim() || undefined,
+      };
+
+      setStoredUrls([newUrl, ...storedUrls]);
+      return { success: true, url: newUrl };
     },
     [storedUrls, setStoredUrls],
   );
@@ -119,7 +102,7 @@ const useUrls = () => {
     [storedUrls, setStoredUrls],
   );
 
-  return { urls, isLoading, shortenUrl, deleteUrl, incrementClickCount };
+  return { urls, shortenUrl, deleteUrl, incrementClickCount };
 };
 
 export default useUrls;

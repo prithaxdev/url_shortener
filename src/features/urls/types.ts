@@ -10,11 +10,6 @@ interface ShortenedUrl {
   note?: string;
 }
 
-interface UrlShortenerState {
-  urls: ShortenedUrl[];
-  isLoading: boolean;
-}
-
 interface UrlCreateOptions {
   customAlias?: string;
   codeLength?: number;
@@ -28,7 +23,7 @@ interface UrlCreateOptions {
 }
 
 type ShortenResult =
-  | { success: true; shortUrl: string }
-  | { success: false; error: string };
+  | { success: true; url: ShortenedUrl }
+  | { success: false; error: string; field: "url" | "alias" };
 
-export type { ShortenedUrl, UrlShortenerState, UrlCreateOptions, ShortenResult };
+export type { ShortenedUrl, UrlCreateOptions, ShortenResult };

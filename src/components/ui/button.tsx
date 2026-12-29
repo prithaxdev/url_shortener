@@ -5,31 +5,23 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-150 ease-snap active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 cursor-pointer select-none",
+  "inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap transition-[opacity,background-color,color] duration-150 ease-[ease]",
   {
     variants: {
       variant: {
-        // Primary — ink, the one solid fill in the chrome
+        // The one solid action in view
         default:
-          "bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_1px_2px_rgb(28_27_31/0.16)] hover:bg-primary-hover",
-        // Secondary — card surface with a hairline
-        secondary:
-          "bg-card text-foreground border border-input shadow-raised hover:bg-secondary",
-        // Destructive — toned red, only for confirming a delete
-        destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive-hover",
-        // Ghost — invisible until hover
-        ghost:
-          "text-muted-foreground hover:bg-secondary hover:text-foreground",
-        // Outline — hairline, no fill
-        outline:
-          "border border-input text-foreground hover:bg-secondary",
+          "rounded-[6px] bg-ink text-ground hover:opacity-80 active:opacity-65",
+        // Square buttons that fill a cell of the frame. They darken by mixing,
+        // since fading would let the frame's line colour through.
+        cell: "bg-ground text-ink hover:bg-cell-hover active:bg-panel-raised focus-visible:-outline-offset-4 disabled:bg-ground disabled:text-ink-soft",
+        cellSolid:
+          "bg-ink text-ground hover:bg-[color-mix(in_srgb,var(--ink)_80%,var(--ground))] active:bg-[color-mix(in_srgb,var(--ink)_65%,var(--ground))] focus-visible:outline-ground focus-visible:-outline-offset-4",
       },
       size: {
-        default: "h-10 px-4",
-        sm: "h-8 px-3",
-        lg: "h-12 px-5 text-[15px]",
-        icon: "size-8",
+        default: "h-11 px-4 text-label",
+        cell: "px-4 py-7 text-h18",
+        hero: "min-h-22 px-8 text-h22",
       },
     },
     defaultVariants: {
@@ -60,4 +52,4 @@ function Button({
   )
 }
 
-export { Button, buttonVariants }
+export { Button }

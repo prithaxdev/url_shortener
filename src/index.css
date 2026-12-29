@@ -1,251 +1,455 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
-/* Self-hosted latin subsets (OFL), preloaded in index.html */
+/* Hairline design system: https://claude.ai/artifact/R9VHbVtPcM6SWyK8B2zyjH
+   Self-hosted latin subsets (OFL), preloaded in index.html */
 @font-face {
-  font-family: "Bricolage Grotesque";
+  font-family: "Inter";
   font-style: normal;
-  font-weight: 400 600;
+  font-weight: 300 500;
   font-display: optional;
-  src: url("/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  src: url("/fonts/inter-latin.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Geist Mono";
+  font-family: "Newsreader";
   font-style: normal;
-  font-weight: 400 500;
+  font-weight: 300;
   font-display: optional;
-  src: url("/fonts/geist-mono-latin.woff2") format("woff2");
+  src: url("/fonts/newsreader-latin.woff2") format("woff2");
 }
 
 /* Metric-matched fallbacks: a late font is skipped for that visit, never swapped in mid-page */
 @font-face {
-  font-family: "Bricolage Fallback";
+  font-family: "Inter Fallback";
   src: local("Arial"), local("Helvetica Neue"), local("Roboto");
-  size-adjust: 93.5%;
-  ascent-override: 99.5%;
-  descent-override: 28.9%;
+  size-adjust: 103.8%;
+  ascent-override: 93.3%;
+  descent-override: 23.2%;
   line-gap-override: 0%;
 }
 @font-face {
-  font-family: "Geist Mono Fallback";
-  src: local("Courier New"), local("Menlo");
-  size-adjust: 100%;
-  ascent-override: 101%;
-  descent-override: 29%;
+  font-family: "Newsreader Fallback";
+  src: local("Times New Roman"), local("Times"), local("Noto Serif");
+  size-adjust: 107.8%;
+  ascent-override: 68.2%;
+  descent-override: 24.6%;
   line-gap-override: 0%;
 }
 
 @theme inline {
-  /* Typography */
-  --font-sans: "Bricolage Grotesque", "Bricolage Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Inter", "Inter Fallback", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Newsreader", "Newsreader Fallback", "Times New Roman", serif;
 
-  /* Color tokens — mapped from CSS vars */
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--foreground);
-  --color-popover: var(--card);
-  --color-popover-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-primary-hover: var(--primary-hover);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--foreground);
-  --color-muted: var(--secondary);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-subtle: var(--subtle);
-  --color-accent: var(--secondary);
-  --color-accent-foreground: var(--foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-hover: var(--destructive-hover);
-  --color-destructive-foreground: var(--primary-foreground);
-  --color-warning: var(--warning);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-  --color-input: var(--border-strong);
-  --color-ring: var(--vinyl);
-  --color-vinyl: var(--vinyl);
-  --color-vinyl-ink: var(--vinyl-ink);
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-panel-raised: var(--panel-raised);
+  --color-panel-ink-soft: var(--panel-ink-soft);
+  --color-cell-hover: var(--cell-hover);
 
-  /* Depth — neutral, soft, small */
-  --shadow-raised: 0 1px 2px rgb(28 27 31 / 0.05);
-  --shadow-float: 0 1px 2px rgb(28 27 31 / 0.04), 0 12px 32px rgb(28 27 31 / 0.07);
-  --shadow-dialog: 0 24px 64px rgb(28 27 31 / 0.18);
-
-  /* Motion — one curve everywhere */
-  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
-  --animate-rise: rise 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-dialog-in: rise 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-fade-in: fade-in 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-stick: stick 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-word: word-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-pop: pop 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --text-caption: 14px;
+  --text-caption--line-height: 1.43;
+  --text-caption--letter-spacing: -0.009em;
+  --text-caption--font-weight: 400;
+  --text-label: 14px;
+  --text-label--line-height: 1.43;
+  --text-label--letter-spacing: -0.009em;
+  --text-label--font-weight: 500;
+  --text-body: 16px;
+  --text-body--line-height: 1.5;
+  --text-body--letter-spacing: -0.013em;
+  --text-body--font-weight: 400;
+  --text-lead: 18px;
+  --text-lead--line-height: 1.44;
+  --text-lead--letter-spacing: -0.016em;
+  --text-lead--font-weight: 300;
+  --text-h18: 18px;
+  --text-h18--line-height: 1.27;
+  --text-h18--letter-spacing: -0.022em;
+  --text-h18--font-weight: 500;
+  --text-h22: 22px;
+  --text-h22--line-height: 1.27;
+  --text-h22--letter-spacing: -0.022em;
+  --text-h22--font-weight: 500;
+  --text-h28: 28px;
+  --text-h28--line-height: 1.14;
+  --text-h28--letter-spacing: -0.023em;
+  --text-h28--font-weight: 500;
 }
 
-:root {
-  /* Neutral ramp — white sticker stock on backing paper */
-  --background: #fafaf9;
-  --card: #ffffff;
-  --secondary: #f2f2f0;
-  --foreground: #1c1b1f;
-  --subtle: #57565c;
-  --muted-foreground: #75747a;
-  --border: rgb(28 27 31 / 0.08);
-  --border-strong: rgb(28 27 31 / 0.15);
-
-  /* Ink for the one primary action; the stickers carry the color */
-  --primary: #1c1b1f;
-  --primary-hover: #34333a;
-  --primary-foreground: #ffffff;
-
-  /* Violet vinyl, from the logo — short links, the mark and focus */
-  --vinyl: #7c3aed;
-  --vinyl-ink: #6d28d9;
-
-  /* Semantic, toned to the ramp */
-  --destructive: #c8322b;
-  --destructive-hover: #ad2a24;
-  --warning: #9a5b0b;
+/* Two pure grounds. Violet is Zap's own accent in place of Hairline's coral and mint. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --ground: #ffffff;
+  --ink: #000000;
+  --ink-soft: #666666;
+  --line: #5b5b5b;
+  --accent: #6d28d9;
+  --panel-raised: #e6e6e6;
+  --panel-ink-soft: #5b5b5b;
+  --cell-hover: #f4f4f4;
 }
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
-/* First load, after stickitupx: headline words rise out of a blur, stickers pop on */
-@keyframes word-rise {
-  from {
-    opacity: 0;
-    filter: blur(6px);
-    transform: translateY(16px);
-  }
-}
-
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: scale(0.4) rotate(-20deg);
-  }
-}
-
-/* A sticker being pressed onto the sheet */
-@keyframes stick {
-  from {
-    opacity: 0;
-    transform: translateY(-6px) scale(1.04) rotate(-2deg);
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #000000;
+  --ink: #ffffff;
+  --ink-soft: #808080;
+  --line: #3c3c3c;
+  --accent: #b79bff;
+  --panel-raised: #3b3a3f;
+  --panel-ink-soft: #9e9e9e;
+  --cell-hover: #1f1f1f;
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
   html {
+    background: var(--ground);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-ground font-sans text-lead text-ink;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
   }
   ::selection {
-    background-color: rgb(124 58 237 / 0.16);
+    background: var(--ink);
+    color: var(--ground);
   }
-}
-
-@property --peel {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 18px;
 }
 
 @layer components {
-  /* Die-cut vinyl sticker — the short link, with a white kiss-cut border and a peeled corner */
-  .sticker {
-    --peel: 18px;
-    position: relative;
-    display: inline-flex;
-    max-width: 100%;
-    filter: drop-shadow(0 1px 1px rgb(28 27 31 / 0.16)) drop-shadow(0 8px 16px rgb(28 27 31 / 0.1));
-    transition: --peel 240ms var(--ease-snap);
-  }
-  .sticker:hover {
-    --peel: 26px;
-  }
-  .sticker-face {
-    display: inline-flex;
-    align-items: center;
-    max-width: 100%;
-    height: 72px;
-    padding: 0 28px 0 20px;
-    border: 6px solid #fff;
-    border-radius: 20px;
-    background: var(--vinyl);
-    color: #fff;
-    font-family: var(--font-mono);
-    font-weight: 500;
-    white-space: nowrap;
-    clip-path: polygon(0 0, calc(100% - var(--peel)) 0, 100% var(--peel), 100% 100%, 0 100%);
-  }
-  /* The corner folded back, showing the white backing of the vinyl */
-  .sticker-peel {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: var(--peel);
-    height: var(--peel);
-    filter: drop-shadow(-1px 1px 1px rgb(28 27 31 / 0.2));
-  }
-  .sticker-peel::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-bottom-left-radius: 4px;
-    background: linear-gradient(45deg, #ffffff 20%, #dddce2);
-    clip-path: polygon(0 0, 100% 100%, 0 100%);
+  .hl-serif {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    letter-spacing: -0.045em;
+    font-optical-sizing: auto;
   }
 
-  /* Small die-cut chip for the code in each list card */
-  .sticker-sm {
-    --peel: 8px;
-    filter: drop-shadow(0 1px 1px rgb(28 27 31 / 0.18)) drop-shadow(0 2px 4px rgb(28 27 31 / 0.08));
+  /* One border drawn once: 1px gaps over the line colour are the inner borders.
+     Rows stretch to fill, so the line colour never shows as a grey block. */
+  .hl-frame {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1px;
+    border: 1px solid var(--line);
+    background: var(--line);
   }
-  .sticker-sm:hover {
-    --peel: 8px;
+  .hl-frame > * {
+    flex: 1 1 min(var(--cell, 236px), 100%);
   }
-  .sticker-sm .sticker-face {
-    height: 32px;
-    padding: 0 12px 0 10px;
-    border-width: 3px;
-    border-radius: 10px;
-    font-size: 15px;
+  .hl-cell {
+    position: relative;
+    min-width: 0;
+    background: var(--ground);
   }
-  .sticker-sm .sticker-peel::before {
-    border-bottom-left-radius: 2px;
+  a.hl-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition:
+      background-color 150ms ease,
+      opacity 150ms ease;
   }
-  .sticker-faded .sticker-face {
-    background: #a3a2a8;
+  a.hl-cell:focus-visible {
+    outline-offset: -4px;
   }
-  /* Hovering delete starts peeling the sticker off */
-  [data-slot="confirm-dialog"]:has([data-slot="confirm"]:hover) .sticker {
-    --peel: 14px;
+  @media (hover: hover) {
+    a.hl-cell:hover {
+      background: var(--cell-hover);
+    }
+    /* Mixed toward the ground rather than faded, so the frame can't show through */
+    a.hl-cell-solid:hover {
+      background: color-mix(in srgb, var(--ink) 80%, var(--ground));
+    }
+  }
+  a.hl-cell-solid {
+    background: var(--ink);
+    color: var(--ground);
+  }
+  a.hl-cell-solid:focus-visible {
+    outline-color: var(--ground);
+  }
+
+  /* Labelled input that fills its cell; the whole cell takes the focus ring */
+  .hl-field input {
+    width: 100%;
+    background: transparent;
+    outline: 0;
+  }
+  .hl-field input::placeholder {
+    color: var(--ink-soft);
+    opacity: 1;
+  }
+  .hl-field:focus-within {
+    outline: 2px solid var(--ink);
+    outline-offset: -3px;
+  }
+
+  .hl-option {
+    height: 44px;
+    padding: 0 9px;
+    white-space: nowrap;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+  .hl-option:focus-visible {
+    outline-color: currentColor;
+    outline-offset: -5px;
+  }
+  @media (hover: hover) {
+    .hl-option:hover {
+      background: var(--cell-hover);
+    }
+  }
+  .hl-option[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  /* Text link whose underline fades in */
+  .hl-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .hl-link::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 10px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+  @media (hover: hover) {
+    .hl-link:hover::after {
+      opacity: 1;
+    }
+  }
+
+  .hl-tab {
+    position: relative;
+    min-height: 44px;
+    padding: 0 32px 14px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    transition: color 300ms ease;
+  }
+  .hl-tab::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .hl-tab:hover,
+  .hl-tab[aria-selected="true"] {
+    color: var(--ink);
+  }
+  .hl-tab[aria-selected="true"]::after {
+    transform: none;
+  }
+  .hl-tab:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .hl-bloom {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(50% 50%, var(--b2) 26%, var(--b1) 63%, transparent 100%);
+    pointer-events: none;
+  }
+  .hl-bloom-lime {
+    --b1: #f1ffc9;
+    --b2: #c5f3e5;
+  }
+  .hl-bloom-sky {
+    --b1: #edfaff;
+    --b2: #b9eeff;
+  }
+  .hl-bloom-dawn {
+    --b1: #ffedbe;
+    --b2: #ffbcc3;
+  }
+
+  /* One character per square */
+  .char {
+    display: flex;
+    min-width: 0;
+    aspect-ratio: 1;
+    align-items: center;
+    justify-content: center;
+    border: 0 solid var(--line);
+    border-width: 0 1px 1px 0;
+    line-height: 1;
+    letter-spacing: normal;
+    font-weight: 400;
+  }
+  .chars-top .char {
+    border-width: 1px 0 0 1px;
+  }
+  .char-code {
+    background: var(--accent);
+    color: var(--ground);
+  }
+  .char-dead {
+    background: var(--panel-raised);
+    color: var(--ink);
+  }
+
+  .links-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+  }
+  .links-table th {
+    height: 56px;
+    padding: 0 16px;
+    color: var(--ink-soft);
+  }
+  .links-table td {
+    height: 84px;
+    padding: 0 16px;
+    border-top: 1px solid var(--line);
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+  .links-table :is(th, td):first-child {
+    padding-left: 32px;
+  }
+  .links-table tbody tr {
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    .links-table tbody tr:hover td {
+      background: var(--cell-hover);
+    }
+  }
+  .links-table tbody tr[data-selected] td {
+    background: var(--ink);
+    color: var(--ground);
+  }
+  .links-table [data-selected] :focus-visible {
+    outline-color: var(--ground);
+  }
+  @media (max-width: 760px) {
+    .links-table :is(th, td) {
+      padding: 0 8px;
+    }
+    .links-table :is(th, td):first-child {
+      padding-left: 20px;
+    }
+    .hl-tab {
+      padding: 0 18px 14px;
+    }
   }
 }
 
-/* Respect reduced motion */
+/* ── Motion ─────────────────────────────────────────────────────────────
+   Only opacity and colour change. Lines are there from the first frame;
+   nothing slides, scales or bounces. */
+@keyframes hl-fade {
+  from {
+    opacity: 0;
+  }
+}
+/* Characters appear inside squares whose borders stay put */
+@keyframes hl-char {
+  from {
+    background-color: transparent;
+    color: transparent;
+  }
+}
+@keyframes hl-word {
+  from {
+    opacity: 0.22;
+  }
+}
+
+::view-transition-group(root) {
+  animation-duration: 350ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Set by <Fade>: waiting below the fold, then in */
+  [data-fade="wait"] {
+    opacity: 0;
+  }
+  [data-fade="in"] {
+    animation: hl-fade 1s ease calc(var(--step, 0) * 200ms) both;
+  }
+
+  /* A <Fade> holding characters lets them in one by one instead of as a block.
+     Only the first squares take part, so typing a long URL never waits. */
+  .chars-fade[data-fade] {
+    opacity: 1;
+    animation: none;
+  }
+  .chars-fade[data-fade="wait"] .char {
+    color: transparent;
+    background-color: transparent;
+  }
+  .chars-fade[data-fade="in"] .char:not(.char-stamp):nth-child(-n + 100) {
+    animation: hl-char 600ms ease calc(var(--step, 0) * 200ms + var(--n) * var(--pace, 9ms)) both;
+  }
+
+  /* A <Fade> around a frame fades what the cells hold; lines and fills stay */
+  .cells-fade[data-fade] {
+    animation: none;
+  }
+  .cells-fade[data-fade="in"] :is(.hl-field, .hl-cell) > * {
+    animation: hl-fade 1s ease calc(var(--step, 0) * 200ms) both;
+  }
+  .cells-fade-quick .hl-cell > * {
+    animation: hl-fade 300ms ease both;
+  }
+
+  /* A new short code is stamped in, square by square */
+  .char.char-stamp {
+    animation: hl-char 450ms ease calc(var(--n) * 70ms) both;
+  }
+
+  .hl-fade-quick {
+    animation: hl-fade 300ms ease both;
+  }
+
+  /* Words come up to full ink as the paragraph is scrolled through */
+  @supports (animation-timeline: view()) {
+    .scrub {
+      view-timeline: --scrub block;
+    }
+    .scrub-word {
+      animation: hl-word linear both;
+      animation-timeline: --scrub;
+      animation-range: cover calc(14% + var(--n) * 1.1%) cover calc(24% + var(--n) * 1.1%);
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0s !important;
-    transition-duration: 0.01ms !important;
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
   }
 }

@@ -32,15 +32,6 @@ const formatUrl = (url: string): string => {
   return url;
 };
 
-const copyToClipboard = async (text: string): Promise<boolean> => {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    return false;
-  }
-};
-
 const validateAlias = (alias: string): boolean => {
   return /^[a-zA-Z0-9-_]{3,20}$/.test(alias);
 };
@@ -61,39 +52,44 @@ const buildUtmUrl = (
 const buildShortUrl = (code: string): string =>
   `${window.location.origin}/${code}`;
 
-// "https://zap-it.vercel.app/spr26" → { domain: "zap-it.vercel.app/", code: "spr26" }
-const splitShortUrl = (shortUrl: string) => {
-  const bare = shortUrl.replace(/^https?:\/\//, "");
-  const slash = bare.lastIndexOf("/") + 1;
-  return { domain: bare.slice(0, slash), code: bare.slice(slash) };
-};
-
 const formatDate = (date: Date | string): string => {
   const d = new Date(date);
   const sameYear = d.getFullYear() === new Date().getFullYear();
   return d.toLocaleDateString(undefined, {
     day: "numeric",
-    month: "short",
+    month: "long",
     ...(sameYear ? {} : { year: "numeric" }),
   });
 };
 
-// Character counts before and after, or null when the short link isn't shorter
-const getCompression = (originalUrl: string, shortUrl: string) => {
-  const from = originalUrl.length;
-  const to = shortUrl.length;
-  return to < from ? { from, to } : null;
+const DAY_MS = 86_400_000;
+const SOON_DAYS = 3;
+
+const getExpiry = (expiresAt?: Date | string | null) => {
+  if (!expiresAt) return { status: "never", label: "Never" } as const;
+  const days = Math.ceil((new Date(expiresAt).getTime() - Date.now()) / DAY_MS);
+  if (days <= 0) return { status: "expired", label: "Expired" } as const;
+  if (days <= SOON_DAYS) {
+    return {
+      status: "soon",
+      label: `In ${days} ${days === 1 ? "day" : "days"}`,
+    } as const;
+  }
+  return { status: "active", label: formatDate(expiresAt) } as const;
 };
+
+const pluralize = (count: number, word: string) =>
+  `${count.toLocaleString()} ${word}${count === 1 ? "" : "s"}`;
 
 export {
   generateShortCode,
   validateUrl,
   formatUrl,
-  copyToClipboard,
   validateAlias,
   buildUtmUrl,
   buildShortUrl,
-  splitShortUrl,
   formatDate,
-  getCompression,
+  getExpiry,
+  pluralize,
+  SOON_DAYS,
 };

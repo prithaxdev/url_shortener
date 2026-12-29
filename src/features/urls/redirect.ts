@@ -1,3 +1,4 @@
+import { isAppPath } from "@/lib/router";
 import type { ShortenedUrl } from "./types";
 import { validateUrl } from "./utils";
 
@@ -12,6 +13,8 @@ const STORAGE_KEY = "shortened-urls";
 // Links only exist in this browser's localStorage, so /{code} is resolved
 // here before the app renders
 const resolveShortPath = (): ShortPathResult => {
+  if (isAppPath(window.location.pathname)) return { status: "none" };
+
   const code = decodeURIComponent(window.location.pathname)
     .replace(/^\/+|\/+$/g, "");
   if (!code) return { status: "none" };
