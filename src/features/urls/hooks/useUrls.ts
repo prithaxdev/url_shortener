@@ -6,6 +6,7 @@ import {
   buildUtmUrl,
   formatUrl,
   generateShortCode,
+  getExpiry,
   validateAlias,
   validateUrl,
 } from "../utils";
@@ -39,7 +40,12 @@ const useUrls = () => {
         ? buildUtmUrl(formattedUrl, options.utmParams)
         : formattedUrl;
 
-      const existing = storedUrls.find((u) => u.originalUrl === finalUrl);
+      // An expired link doesn't block a fresh one for the same URL
+      const existing = storedUrls.find(
+        (u) =>
+          u.originalUrl === finalUrl &&
+          getExpiry(u.expiresAt).status !== "expired",
+      );
       if (existing) {
         return {
           success: false,
