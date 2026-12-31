@@ -168,8 +168,6 @@ Every action triggers a contextual toast notification.
 | Build tool     | Vite 7                                       |
 | Styling        | Tailwind CSS v4 (via `@tailwindcss/vite`)    |
 | UI primitives  | Radix UI + `class-variance-authority`        |
-| Icons          | Lucide React                                 |
-| Toasts         | Sileo + Sonner                               |
 | Persistence    | Browser `localStorage`                       |
 | Deployment     | Vercel                                       |
 
